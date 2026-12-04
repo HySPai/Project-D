@@ -2,8 +2,10 @@
 
 > **Status**: Draft
 > **Owned By**: art-director
-> **Last Updated**: 2026-10-18
+> **Last Updated**: 2026-12-04
 > **Art Director Sign-Off (AD-ART-BIBLE)**: SKIPPED 2026-10-18 — solo mode
+
+> **Quyết định 2026-12-04 (người dùng chọn): nhìn "vẽ tay".** Nét mực mỏng nâu ấm (`#45342A`, không đen) quanh vật thể, rung nhẹ; ramp sáng 3 tông phẳng với mép cọ; hạt giấy và sẫm mép kiểu màu nước; lớp mây mỏng bán trong suốt trôi giữa camera và mặt đất, tan quanh người chơi; VFX nét cọ 2 tông. **Không gạch bút chì (hatching) ở bất cứ đâu.** Quyết định này thay luật "không outline" ở mục 9 (tham chiếu 1, 4). Tường vẫn không bao giờ trong suốt; mây và mực không được làm lộ hay che lối ẩn, và không bao giờ phủ người chơi. Thông số triển khai: `design/art/hand-drawn-visual-pass.md`.
 
 `/art-bible` writes these nine sections in this order and replaces each
 section's `[To be designed]` line as that section is approved. A section still
@@ -210,6 +212,7 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 - Màu lấy từ bảng mục 4; mỗi vật liệu một swatch gốc để giữ nhất quán.
 - Không PBR, không normal map chi tiết, không texture ảnh chụp. Hình khối vẫn gánh chi tiết lớn.
 - Bóng và AO vẽ nhẹ vào texture, không vẽ hướng sáng cố định quá mạnh để còn chịu ánh sáng ấm/lạnh theo vùng.
+- Shader, nét mực, giấy, mây: theo `design/art/hand-drawn-visual-pass.md` (2026-12-04). Không gạch bút chì.
 - Đánh đổi: tốn công gấp nhiều lần atlas phẳng với một dev. Giảm chi phí bằng bộ texture tileable vẽ tay dùng lại (bê tông, gỗ, đất, rêu, vải) và trim sheet; vẽ riêng chỉ cho vật anh hùng (bàn thờ, mái vá, Ngưỡng, toa nhận diện). Ngân sách cụ thể ở mục 8.
 
 **Độ đọc nhân vật trên nền**
@@ -464,7 +467,7 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 
 **1. Ảnh truyện tranh chó nhỏ tai to, khăn quàng, kiếm sau lưng (người dùng gửi)**
 - Lấy: tỉ lệ đầu to, vóc nhỏ giữa thế giới quá khổ; tai là kênh cảm xúc chính; thứ tự nhận diện tai → khăn → kiếm chéo lưng.
-- Tránh: chỉ là tham chiếu tinh thần; không vẽ lại dáng tai, hoa văn khăn, vệt màu mặt, giống chó, nét mực. Màu theo mục 4. Không nét viền truyện tranh trong 3D, không outline toàn thân.
+- Tránh: chỉ là tham chiếu tinh thần; không vẽ lại dáng tai, hoa văn khăn, vệt màu mặt, giống chó, nét mực. Màu theo mục 4. Không nét viền truyện tranh trong 3D, không outline toàn thân. *(Thay bởi quyết định 2026-12-04: có nét mực mỏng nâu ấm; vẫn không nét đậm kiểu truyện tranh. Xem `design/art/hand-drawn-visual-pass.md`.)*
 - Phép thử: tô đen silhouette hiệp sĩ và nhân vật trong ảnh; gần trùng thì sửa tai hoặc khăn.
 
 **2. Death's Door: máu và hit feedback**
@@ -477,7 +480,7 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 
 **4. Tranh nền Ghibli (Kazuo Oga) và tàn tích phủ cây trong *Laputa: Castle in the Sky*: hậu nhân loại bị cây cỏ chiếm lại**
 - Lấy: cấu trúc người xưa vuông, quá khổ bị rễ, rêu, dây leo phủ từ dưới lên; nắng xiên qua tán thành vệt ấm hẹp dẫn mắt; rêu trên mặt ngang, gỉ chảy dọc; xanh lá ngả ấm; mất mát kèm dấu sống.
-- Tránh: không chép robot làm vườn cho máy; không nét nhân vật anime hay cel-shading; không lá nhỏ li ti (mảng lớn, không nhiễu < ~4 px); không lâu đài bay, tinh thể, phép màu.
+- Tránh: không chép robot làm vườn cho máy; không nét nhân vật anime hay cel-shading cứng (ramp 3 tông mép cọ mềm theo quyết định 2026-12-04 là được); không lá nhỏ li ti (mảng lớn, không nhiễu < ~4 px); không lâu đài bay, tinh thể, phép màu.
 
 **5. Texture vẽ tay kiểu Blizzard (*World of Warcraft*): kỹ thuật albedo**
 - Lấy: albedo nét cọ lớn, không PBR; sáng tối và AO vẽ nhẹ, mép trên sáng lên để tách khối dưới camera cao; tileable và trim dùng chung, vật anh hùng vẽ riêng; mỗi vật liệu một swatch gốc.

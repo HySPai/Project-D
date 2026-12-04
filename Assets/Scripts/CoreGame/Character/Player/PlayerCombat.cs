@@ -54,6 +54,12 @@ public class PlayerCombat : CharacterCombatBase
     public event System.Action<WeaponItem> OnWeaponEquipped;
     public event System.Action<float> OnWeaponHit;
 
+    /// <summary>Raised when an attack animation starts, before its hit window opens (anticipation).</summary>
+    public event System.Action<AttackData> OnAttackStarted;
+
+    /// <summary>Raised when the hit window of the current attack opens (the swing).</summary>
+    public event System.Action<AttackData> OnSwingStarted;
+
     public void Initialize(CharacterStateBase state, CharacterControllerBase character, PlayerCamera playerCamera)
     {
         base.Initialize(state);
@@ -177,6 +183,7 @@ public class PlayerCombat : CharacterCombatBase
         AimAttack();
         PerformAttack(attack, character);
         character.GetAnimation.SetPlaybackSpeed(attack.animationSpeed > 0f ? attack.animationSpeed : 1f);
+        OnAttackStarted?.Invoke(attack);
         return true;
     }
 
@@ -258,6 +265,7 @@ public class PlayerCombat : CharacterCombatBase
     {
         if (currentAttack == null) return;
         hitWindow.Begin(currentAttack, currentWeapon);
+        OnSwingStarted?.Invoke(currentAttack);
     }
 
     /// <summary>Animation event: closes the hit window.</summary>

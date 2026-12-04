@@ -28,6 +28,7 @@ public class EnemyDeathDissolve : MonoBehaviour
     [SerializeField] private ParticleSystem dissolveParticles;
     [SerializeField] private ParticleSystemRenderer dissolveParticlesRenderer;
     [SerializeField] private GameObject hideOnComplete;
+    [SerializeField] private CharacterHitFlash hitFlash;
 
     private static readonly Material[] NoMaterials = new Material[0];
 
@@ -67,6 +68,9 @@ public class EnemyDeathDissolve : MonoBehaviour
     {
         sequence?.Kill();
         sequence = null;
+
+        if (hitFlash != null)
+            hitFlash.Stop();
 
         if (dissolveParticles != null)
             dissolveParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -124,6 +128,7 @@ public class EnemyDeathDissolve : MonoBehaviour
         Material material = new Material(dissolveShader);
         if (source == null) return material;
 
+        material.CopyMatchingPropertiesFromMaterial(source);
         material.name = source.name + DissolveNameSuffix;
 
         if (source.HasProperty(BaseMapId))
@@ -148,6 +153,9 @@ public class EnemyDeathDissolve : MonoBehaviour
 
     private void BeginDissolve(DeathDissolveProfile profile)
     {
+        if (hitFlash != null)
+            hitFlash.Stop();
+
         for (int i = 0; i < renderers.Length; i++)
         {
             if (renderers[i] == null) continue;

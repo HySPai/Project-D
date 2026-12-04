@@ -15,6 +15,16 @@ public class PlayerState : CharacterStateBase
     #region Hearts
     public event Action<int, int> OnHeartsChanged;
 
+    /// <summary>Raised with the new value only when the rolling flag actually changes, whoever set it.</summary>
+    public event Action<bool> OnRollingChanged;
+
+    public override void SetRolling(bool value)
+    {
+        bool changed = isRolling != value;
+        base.SetRolling(value);
+        if (changed) OnRollingChanged?.Invoke(value);
+    }
+
     [ShowInInspector, ReadOnly]
     public int CurrentHearts => hearts.Current;
     public int MaxHearts => playerStats.maxHearts;
@@ -67,6 +77,8 @@ public class PlayerState : CharacterStateBase
         ReduceHearts(points);
         PlayDamageFeedback();
         PlayDamageRumble();
+        RaiseDamaged(new DamageInfo(points, null, transform.position, ElementType.None, DamageSource.Weapon, false, 0f),
+            new DamageResult(points, true, false, hearts.Current <= 0));
 
         if (hearts.Current > 0) return false;
 
@@ -92,6 +104,7 @@ public class PlayerState : CharacterStateBase
         InterruptAttack();
         PlayDamageFeedback();
         PlayDamageRumble();
+        RaiseDamaged(in info, new DamageResult(info.points, false, false, hearts.Current <= 0));
 
         if (hearts.Current <= 0)
         {

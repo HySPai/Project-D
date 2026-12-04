@@ -21,6 +21,12 @@ public abstract class CharacterStateBase : MonoBehaviour, IDamageable
     public event Action<float, float> OnHpChanged;
     public event Action OnDied;
 
+    /// <summary>Raised after a hit that played damage feedback (any non-Status hit, or a killing blow); never on reset or healing.</summary>
+    public event Action<DamageInfo, DamageResult> OnDamaged;
+
+    /// <summary>Raised on the frame the character touches ground again, with (fall speed of the last airborne frame, seconds airborne).</summary>
+    public event Action<float, float> OnLanded;
+
     public float MaxHp => maxHp;
     public float CurrentHp => currentHp;
     public float MoveSpeed => moveSpeed;
@@ -156,6 +162,9 @@ public abstract class CharacterStateBase : MonoBehaviour, IDamageable
     {
         GroundProbeSettings settings = GroundSettings;
         groundProbe.Tick(transform.position, Time.deltaTime, in settings);
+
+        if (groundProbe.JustLanded)
+            OnLanded?.Invoke(groundProbe.LastLandingSpeed, groundProbe.LastAirTime);
     }
 
     /// <summary>Vertical displacement for this frame, to add to CharacterController.Move.</summary>
@@ -247,12 +256,18 @@ public abstract class CharacterStateBase : MonoBehaviour, IDamageable
             PlayHitReaction(in info);
         }
 
-        if (isDead || info.source != DamageSource.Status)
+        bool feedback = isDead || info.source != DamageSource.Status;
+        if (feedback)
             PlayDamageFeedback();
         RaiseHpChanged();
 
-        return new DamageResult(info.points, false, false, isDead);
+        DamageResult result = new DamageResult(info.points, false, false, isDead);
+        if (feedback)
+            RaiseDamaged(in info, result);
+        return result;
     }
+
+    protected void RaiseDamaged(in DamageInfo info, DamageResult result) => OnDamaged?.Invoke(info, result);
 
     private void NotifyAttacker(in DamageInfo info, DamageResult result)
     {

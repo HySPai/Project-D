@@ -62659,6 +62659,20 @@ MonoBehaviour:
   director: {fileID: 183814587}
   followSharpness: 5
   zoomSharpness: 1.5
+--- !u!114 &650472490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 650472476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbb4b38978468f4191fb26e221bae58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KillZoomExtension
+  playerController: {fileID: 6785888770477112297}
+  profile: {fileID: 11400000, guid: 5ce18141f0e430d4b9abb868e75c7fbb, type: 2}
 --- !u!43 &654373270
 Mesh:
   m_ObjectHideFlags: 0
@@ -138445,6 +138459,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 650472486}
+    - targetCorrespondingSourceObject: {fileID: 6560311854572119601, guid: b1146b0816abbe34e893dbaebf12d5a5,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 650472490}
   m_SourcePrefab: {fileID: 100100000, guid: b1146b0816abbe34e893dbaebf12d5a5, type: 3}
 --- !u!1001 &2509937876418299637
 PrefabInstance:

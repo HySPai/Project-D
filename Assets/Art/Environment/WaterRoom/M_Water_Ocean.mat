@@ -1,5 +1,18 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6803649554797442567
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -8,7 +21,8 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Water_Ocean
-  m_Shader: {fileID: 4800000, guid: c13b10e54ee08634f880e63a3fcda31d, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 0e5fb06ba99e51f4d8c754bf3cf8144d,
+    type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -16,14 +30,27 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap: {}
-  disabledShaderPasses: []
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
     - _WaterSdfTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -44,7 +71,7 @@ Material:
     - _CrescentFrontFade: 0.85
     - _CrescentShift: 0.07
     - _DayLightLevel: 0.8
-    - _DeepAlpha: 1
+    - _DeepAlpha: 0.94
     - _EntryErodeStart: 0.2
     - _EntryInnerErodeBoost: 0.15
     - _EntryWidthScale: 1
@@ -60,10 +87,12 @@ Material:
     - _LinePulseSpeed: 0.9
     - _LineWidth: 0.05
     - _NightDim: 0.28
+    - _QueueControl: 0
+    - _QueueOffset: 0
     - _RippleBreakAmount: 0.5
     - _RippleBreakScale: 7
     - _RippleFill: 0.3
-    - _ShallowAlpha: 1
+    - _ShallowAlpha: 0.72
     - _ShallowRange: 1.8
     - _ShoreInnerErode: 0.27
     - _ShoreLumpAmount: 0.3
@@ -98,13 +127,13 @@ Material:
     - _WobbleScale: 1.1
     - _WobbleSpeed: 0.22
     m_Colors:
-    - _ContactColor: {r: 1.25, g: 1.55, b: 1.9, a: 1}
-    - _DeepColor: {r: 0.02, g: 0.089999996, b: 0.86, a: 1}
-    - _InnerColor: {r: 0.11999995, g: 0.41999996, b: 1, a: 1}
-    - _LineColor: {r: 0.55, g: 1.15, b: 2.1, a: 1}
-    - _ShadowTint: {r: 0.15999997, g: 0.09999997, b: 0.52, a: 1}
-    - _ShallowColor: {r: 0.049999982, g: 0.29999998, b: 0.95, a: 1}
-    - _SwellColor: {r: 0.03, g: 0.19999996, b: 0.97999996, a: 1}
+    - _ContactColor: {r: 0.8627451, g: 0.92156863, b: 0.89411765, a: 1}
+    - _DeepColor: {r: 0.18431373, g: 0.34117648, b: 0.3882353, a: 1}
+    - _InnerColor: {r: 0.5176471, g: 0.70980394, b: 0.6627451, a: 1}
+    - _LineColor: {r: 0.827451, g: 0.9019608, b: 0.87058824, a: 1}
+    - _ShadowTint: {r: 0.16470589, g: 0.27058825, b: 0.3137255, a: 1}
+    - _ShallowColor: {r: 0.43529412, g: 0.6392157, b: 0.6039216, a: 1}
+    - _SwellColor: {r: 0.23921569, g: 0.41960785, b: 0.44705883, a: 1}
     - _WaterSdfRect: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

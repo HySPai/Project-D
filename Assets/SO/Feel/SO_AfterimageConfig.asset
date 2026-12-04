@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2d12a492b5a1a9469454e8978e2b525, type: 3}
+  m_Name: SO_AfterimageConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SO_AfterimageConfig
+  spawnInterval: 0.035
+  lifetime: 0.18
+  startAlpha: 0.45
+  fadeEase: 1
+  tint: {r: 0.647, g: 0.435, b: 0.204, a: 1}
+  maxGhosts: 6
+  colorProperty: _BaseColor

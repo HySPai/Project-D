@@ -20,6 +20,12 @@ public class PlayerAnimation : CharacterAnimationBase
     private Tween combatBlendTween;
     private Sequence equipSequence;
 
+    /// <summary>Raised by the OnFootstep animation event on walk and run clips.</summary>
+    public event System.Action Footstep;
+
+    /// <summary>Animation event: a foot touches the ground.</summary>
+    public void OnFootstep() => Footstep?.Invoke();
+
     public void Initialize(PlayerState state)
     {
         base.Initialize(state);

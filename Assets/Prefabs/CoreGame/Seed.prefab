@@ -5051,7 +5051,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6bfad944ad11247409bb51093b396335, type: 2}
+  - {fileID: 2100000, guid: 5b56065939a3cce4eb4416a307e13d61, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5632,7 +5632,7 @@ MonoBehaviour:
     - rid: 7135467776312344670
       type: {class: MMF_Flicker, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: 883690783
         Label: Flash
         OriginalLabel: Flicker
@@ -5734,6 +5734,7 @@ GameObject:
   - component: {fileID: 6733637963620728668}
   - component: {fileID: 1695986397137179767}
   - component: {fileID: 7843610548739721644}
+  - component: {fileID: 7563349918937340639}
   m_Layer: 8
   m_Name: Seed
   m_TagString: Untagged
@@ -6005,10 +6006,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathDissolve
   renderers:
   - {fileID: 8147170848691426895}
-  dissolveShader: {fileID: 4800000, guid: f36c19641d73ec74dafdd2f569bfff9b, type: 3}
+  dissolveShader: {fileID: -6465566751694194690, guid: 0b367c2af3f5a8d408d476cb37f50f73,
+    type: 3}
   dissolveParticles: {fileID: 4485084044236242330}
   dissolveParticlesRenderer: {fileID: 2869157429443761037}
   hideOnComplete: {fileID: 4224781658059092692}
+  hitFlash: {fileID: 7563349918937340639}
 --- !u!114 &1695986397137179767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6039,6 +6042,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlowEffect
   data: {fileID: 11400000, guid: 999e293f6b6d9014fa0caccf916c2824, type: 2}
+--- !u!114 &7563349918937340639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4224781658059092692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d750f96fc42f774081642bcc7f80c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterHitFlash
+  state: {fileID: 4152142513742203383}
+  renderers:
+  - {fileID: 8147170848691426895}
+  config: {fileID: 11400000, guid: c03c531b891101549a4e9dd90cbe1576, type: 2}
 --- !u!1 &4345817160307826237
 GameObject:
   m_ObjectHideFlags: 0

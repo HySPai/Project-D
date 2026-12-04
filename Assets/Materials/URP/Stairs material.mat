@@ -8,7 +8,8 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Stairs material
-  m_Shader: {fileID: 4800000, guid: 4985dbee0bd50304d9f5d40095abfaee, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 5f7fe742d3f2f7d43bd354c7d3e42a7f,
+    type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -18,7 +19,8 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -114,6 +116,7 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
+    - _CastShadows: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
@@ -128,32 +131,45 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _HatchAngle: 35
+    - _HatchDensity: 9
+    - _HatchStrength: 0.45
+    - _HatchThreshold: 0.5
+    - _HatchWidth: 0.3
     - _HighlightStrength: 0.55
     - _HighlightThreshold: 0.82
+    - _HitFlash: 0
     - _LightInfluence: 0.6
     - _Lightmapping: 1
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
-    - _PaintColorVariation: 0
-    - _PaintScale: 10
-    - _PaintStrength: 0
+    - _PaintColorVariation: 0.07
+    - _PaintScale: 8
+    - _PaintStrength: 0.14
     - _PaintWorld: 1
     - _Parallax: 0.02
     - _Phase: 1
+    - _QueueControl: 0
     - _QueueOffset: 0
+    - _REVEAL: 0
     - _ReceiveShadows: 1
+    - _RevealEdgeWidth: 0.08
+    - _RevealNoiseScale: 22
+    - _RevealNoiseStrength: 0.06
+    - _RevealOn: 0
+    - _RevealProgress: 1
     - _RimLightMask: 0.6
     - _RimPower: 2.6
     - _RimSoftness: 0.3
     - _RimStrength: 0.12
-    - _Saturation: 1.08
+    - _Saturation: 0.9
     - _ShadowReceive: 0.85
-    - _ShadowThreshold: 0.42
+    - _ShadowThreshold: 0.45
     - _Size: 25
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
-    - _Softness: 0.2
+    - _Softness: 0.1
     - _SpecSize: 0.12
     - _SpecSoftness: 0.18
     - _SpecStrength: 0
@@ -168,7 +184,9 @@ Material:
     - _WindStrength: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
+    - _ZTest: 4
     - _ZWrite: 1
+    - _ZWriteControl: 0
     m_Colors:
     - _BaseColor: {r: 0.6, g: 0.58, b: 0.52, a: 1}
     - _Color: {r: 0.7830188, g: 0.703272, b: 0.5355553, a: 1}
@@ -177,11 +195,16 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColorUI: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColorWithMapUI: {r: 1, g: 1, b: 1, a: 1}
-    - _HighlightColor: {r: 1.1, g: 1.05, b: 0.92, a: 1}
+    - _HatchColor: {r: 0.52, g: 0.41999996, b: 0.58, a: 1}
+    - _HighlightColor: {r: 1.06, g: 1.03, b: 0.94, a: 1}
+    - _HitFlashColor: {r: 1, g: 1, b: 1, a: 1}
     - _Indicator: {r: 1, g: 0, b: 0, a: 1}
     - _MidColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RevealAxis: {r: 0, g: 1, b: 0, a: 0}
+    - _RevealEdgeColor: {r: 2.4, g: 1.6, b: 0.6, a: 1}
+    - _RevealRange: {r: 0, g: 1, b: 0, a: 0}
     - _RimColor: {r: 1, g: 0.88, b: 0.62, a: 1}
-    - _ShadowColor: {r: 0.58, g: 0.6, b: 0.72, a: 1}
+    - _ShadowColor: {r: 0.5411765, g: 0.5921569, b: 0.6901961, a: 1}
     - _SpecColor: {r: 1, g: 0.96999997, b: 0.88, a: 1}
     - _SpecularColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []

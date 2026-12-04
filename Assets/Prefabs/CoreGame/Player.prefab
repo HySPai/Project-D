@@ -3308,6 +3308,9 @@ GameObject:
   - component: {fileID: 1248100729388574410}
   - component: {fileID: 561877462928896521}
   - component: {fileID: 6525368404550448825}
+  - component: {fileID: 1119408013213637994}
+  - component: {fileID: 34895365783014304}
+  - component: {fileID: 3598550504045182343}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -3439,6 +3442,10 @@ MonoBehaviour:
   rumble: {fileID: 5915662762651994874}
   caster: {fileID: 561877462928896521}
   stance: {fileID: 6525368404550448825}
+  gamePlayView: {fileID: 0}
+  squashStretch: {fileID: 1119408013213637994}
+  rollAfterimage: {fileID: 34895365783014304}
+  dustTrigger: {fileID: 3598550504045182343}
 --- !u!114 &6237013157365418999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3477,7 +3484,6 @@ MonoBehaviour:
   fallStartYVelocity: -5
   maxStepDownHeight: 1
   edgeCheckDistance: 1.5
-  currentStamina: 0
   groundCheckDistance: 5
   edgeCheckForwardDistance: 0.5
   fullSpeedInputThreshold: 0.75
@@ -3516,25 +3522,7 @@ MonoBehaviour:
     type: 3}
   elementNext: {fileID: -9199696993911037205, guid: 2c636c9043481824590cd8fa1da81a5c,
     type: 3}
-  movementInput: {x: 0, y: 0}
-  cameraInput: {x: 0, y: 0}
-  horizontalInput: 0
-  verticalInput: 0
-  moveAmount: 0
-  isFire: 0
-  isGuardHeld: 0
-  isGuardPressed: 0
-  isInteractPressed: 0
-  isRunPressed: 0
-  isWalkPressed: 0
-  isDash: 0
-  isRunHeld: 0
-  rollRequested: 0
-  isLockTargetRequested: 0
   castHoldThreshold: 0.35
-  castTapRequested: 0
-  castHoldRequested: 0
-  elementSwitchStep: 0
   lockSwitchThreshold: 0.5
   lockSwitchReleaseThreshold: 0.2
 --- !u!114 &3904609994375877722
@@ -3626,6 +3614,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   cameraTransform: {fileID: 0}
+  viewCamera: {fileID: 0}
 --- !u!114 &1248100729388574410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3684,6 +3673,50 @@ MonoBehaviour:
   weapons:
   - {fileID: 4283461865766599862}
   - {fileID: 125539568736551408}
+--- !u!114 &1119408013213637994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101746182165348096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776ee836f839f6d4da72d09d079278be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSquashStretch
+  config: {fileID: 11400000, guid: 16c759d8c7bffa84086a85ede5740413, type: 2}
+  squashTarget: {fileID: 6057700272462416839}
+--- !u!114 &34895365783014304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101746182165348096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f342c85cdf2a8ec41971e040c7a20961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRollAfterimage
+  config: {fileID: 11400000, guid: 13a162d80a59bc248939fdb7ff78d673, type: 2}
+  source: {fileID: 9097142890246260652}
+  ghostPrefab: {fileID: 2700613844686719586, guid: 29225020d1eb94c459ee960212b64e68,
+    type: 3}
+--- !u!114 &3598550504045182343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101746182165348096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba9133b35ac2244b8cfc6c910c4564f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDustTrigger
+  config: {fileID: 11400000, guid: 018d431d380e8744bb09c9c0d4240863, type: 2}
+  effectController: {fileID: 0}
 --- !u!1 &6513414783242895176
 GameObject:
   m_ObjectHideFlags: 0

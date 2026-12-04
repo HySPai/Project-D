@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CameraFeelProfile", menuName = "Game/Combat/Camera Feel Profile")]
@@ -27,6 +28,14 @@ public class CameraFeelProfile : ScriptableObject
     [SerializeField, Range(0.03f, 0.2f)] private float hitKickDuration = 0.08f;
     [SerializeField, Range(1f, 3f)] private float killKickMultiplier = 1.5f;
 
+    [Header("Kill Zoom (added to the lens by KillZoomExtension)")]
+    [SerializeField, Range(-0.5f, 0f)] private float killZoomSizeDelta = -0.18f;
+    [SerializeField, Range(0f, 0.2f)] private float killZoomInDuration = 0.06f;
+    [SerializeField, Range(0f, 0.2f)] private float killZoomHoldMin = 0.04f;
+    [SerializeField, Range(0f, 1f)] private float killZoomOutDuration = 0.3f;
+    [SerializeField] private Ease killZoomInEase = Ease.OutCubic;
+    [SerializeField] private Ease killZoomOutEase = Ease.InOutSine;
+
     public float MaxOffsetX => maxOffsetX;
     public float MaxOffsetY => maxOffsetY;
     public float FreeLookSmoothSpeed => freeLookSmoothSpeed;
@@ -45,4 +54,11 @@ public class CameraFeelProfile : ScriptableObject
     public float HitKickDistance => hitKickDistance;
     public float HitKickDuration => hitKickDuration;
     public float KillKickMultiplier => killKickMultiplier;
+
+    public float KillZoomSizeDelta => killZoomSizeDelta;
+    public float KillZoomInDuration => killZoomInDuration;
+    public float KillZoomHoldMin => killZoomHoldMin;
+    public float KillZoomOutDuration => killZoomOutDuration;
+    public Ease KillZoomInEase => killZoomInEase;
+    public Ease KillZoomOutEase => killZoomOutEase;
 }

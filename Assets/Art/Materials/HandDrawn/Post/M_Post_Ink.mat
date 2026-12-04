@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Post_Ink
+  m_Shader: {fileID: -6465566751694194690, guid: a5098086e80e66d4a83181d5bce34fcf,
+    type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BoilAmplitude: 0.6
+    - _BoilFps: 8
+    - _BoilFrequency: 3
+    - _BoilWidth: 0.25
+    - _CreaseAngle: 90
+    - _CreaseSource: 0
+    - _CreaseWidth: 1
+    - _DepthThreshold: 0.12
+    - _EdgeDarken: 0.1
+    - _EdgeThreshold: 0.08
+    - _EdgeWidth: 3
+    - _GapAmount: 0.1
+    - _GrainDark: 0.07
+    - _GrainLight: 0.05
+    - _GrainSettle: 1.3
+    - _InkOpacity: 0.85
+    - _InkWidth: 1.5
+    - _PaperStrength: 0
+    - _PaperTintWeight: 0.35
+    - _SceneInkDarken: 0.3
+    - _SceneInkMix: 0.35
+    - _SlopeBias: 2
+    m_Colors:
+    - _InkColor: {r: 0.27058825, g: 0.20392157, b: 0.16470589, a: 1}
+    - _PaperTint: {r: 0.9529411, g: 0.9254902, b: 0.8666667, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

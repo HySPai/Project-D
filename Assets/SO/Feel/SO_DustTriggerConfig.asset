@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7210c733b49994e418919f0b6499c6d4, type: 3}
+  m_Name: SO_DustTriggerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SO_DustTriggerConfig
+  footstepVfx: 4
+  footstepCooldown: 0.22
+  footstepLifetime: 0.6
+  rollVfx: 5
+  rollDustCooldown: 0.3
+  rollLifetime: 0.8
+  landVfx: 6
+  landDustCooldown: 0.2
+  landLifetime: 0.8
+  landMinAirTime: 0.15
+  landMinSpeed: 6
+  landMaxSpeed: 14
+  landDustScaleRange: {x: 0.6, y: 1.4}

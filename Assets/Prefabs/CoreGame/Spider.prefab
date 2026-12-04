@@ -5126,7 +5126,7 @@ MonoBehaviour:
     - rid: 7135467776312344674
       type: {class: MMF_Flicker, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -1763088983
         Label: Flash
         OriginalLabel: Flicker
@@ -5319,7 +5319,7 @@ PrefabInstance:
     - target: {fileID: 13700000, guid: a6bb4a1e7614f0844999e5c6eb8ff1aa, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0ae315a2425615d4eab8b7d47f914353, type: 2}
+      objectReference: {fileID: 2100000, guid: 504335aa29b536342817f40f41aded5b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -5380,6 +5380,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 4434016996221452927}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: a6bb4a1e7614f0844999e5c6eb8ff1aa,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2941953305076195149}
     - targetCorrespondingSourceObject: {fileID: 100072, guid: a6bb4a1e7614f0844999e5c6eb8ff1aa,
         type: 3}
       insertIndex: -1
@@ -6370,10 +6374,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathDissolve
   renderers:
   - {fileID: 4790376868826766701}
-  dissolveShader: {fileID: 4800000, guid: f36c19641d73ec74dafdd2f569bfff9b, type: 3}
+  dissolveShader: {fileID: -6465566751694194690, guid: 0b367c2af3f5a8d408d476cb37f50f73,
+    type: 3}
   dissolveParticles: {fileID: 8731722194781979059}
   dissolveParticlesRenderer: {fileID: 4535244210157734428}
   hideOnComplete: {fileID: 4790376868823584877}
+  hitFlash: {fileID: 2941953305076195149}
 --- !u!114 &5525937731289795236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6404,6 +6410,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlowEffect
   data: {fileID: 11400000, guid: 999e293f6b6d9014fa0caccf916c2824, type: 2}
+--- !u!114 &2941953305076195149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4790376868823584877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d750f96fc42f774081642bcc7f80c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterHitFlash
+  state: {fileID: 3557596274901029803}
+  renderers:
+  - {fileID: 4790376868826766701}
+  config: {fileID: 11400000, guid: c03c531b891101549a4e9dd90cbe1576, type: 2}
 --- !u!4 &4790376868823813123 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400078, guid: a6bb4a1e7614f0844999e5c6eb8ff1aa,

@@ -37,8 +37,20 @@ public sealed class CharacterGroundProbe
     private bool fallingVelocityHasBeenSet;
     private float inAirTimer;
     private bool isGrounded = true;
+    private bool justLanded;
+    private float lastLandingSpeed;
+    private float lastAirTime;
 
     public bool IsGrounded => isGrounded;
+
+    /// <summary>True only for the Integrate call that went from airborne to grounded.</summary>
+    public bool JustLanded => justLanded;
+
+    /// <summary>Absolute vertical speed of the last airborne frame before the latest landing.</summary>
+    public float LastLandingSpeed => lastLandingSpeed;
+
+    /// <summary>Seconds spent airborne before the latest landing.</summary>
+    public float LastAirTime => lastAirTime;
     public Vector3 YVelocity => yVelocity;
     public float InAirTimer => inAirTimer;
 
@@ -53,6 +65,13 @@ public sealed class CharacterGroundProbe
     /// <summary>Applies one frame of the grounded or falling velocity rules; split from Tick so it can be unit tested.</summary>
     public void Integrate(bool grounded, float deltaTime, in GroundProbeSettings settings)
     {
+        justLanded = grounded && !isGrounded;
+        if (justLanded)
+        {
+            lastLandingSpeed = Mathf.Abs(yVelocity.y);
+            lastAirTime = inAirTimer;
+        }
+
         isGrounded = grounded;
 
         if (isGrounded)
@@ -101,6 +120,9 @@ public sealed class CharacterGroundProbe
         fallingVelocityHasBeenSet = false;
         inAirTimer = 0f;
         isGrounded = true;
+        justLanded = false;
+        lastLandingSpeed = 0f;
+        lastAirTime = 0f;
     }
 
     private static bool HasGroundBelow(Vector3 position, Vector3 target, in GroundProbeSettings settings)

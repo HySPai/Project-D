@@ -14,6 +14,9 @@ public class PlayerMovement : CharacterMovementBase
     private const string DefaultBackstepAnimation = "Backstep_Main";
     private static readonly int RollStateHash = Animator.StringToHash(CharacterAnimations.RollForward.name);
 
+    /// <summary>Raised when a backstep starts.</summary>
+    public event System.Action OnBackstep;
+
     public void Initialize(PlayerState state, PlayerAnimation animation, PlayerCombat combat, PlayerCamera playerCamera, PlayerGuard guard)
     {
         this.guard = guard;
@@ -143,6 +146,7 @@ public class PlayerMovement : CharacterMovementBase
         combat.DisableCanDoBackstepAttack();
         state.DrainStamina(state.BackstepStaminaCost);
         anim.Play(new AnimationAction(animationName, true, true, false, false));
+        OnBackstep?.Invoke();
     }
 
     public override Vector3 GetMoveDirection() =>
