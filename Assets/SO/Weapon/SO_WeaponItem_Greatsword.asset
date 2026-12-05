@@ -74,7 +74,7 @@ MonoBehaviour:
     blockArc: 120
     blockedDamageRatio: 0.5
     staminaPerBlockedPoint: 1
-    moveSpeedMultiplier: 0.5
+    moveSpeedMultiplier: 0.2
     blockInvulnerability: 0.12
     mediumBlockPoints: 15
     heavyBlockPoints: 30
@@ -82,6 +82,8 @@ MonoBehaviour:
     guardStunThreshold: 1
     guardStunDuration: 0.6
     canParry: 0
+    parryDoubleTapWindow: 0.3
+    parryDuration: 0.4333334
     parryWindow: 0.15
     parryStaminaCost: 10
     parryCooldown: 0.4
@@ -89,4 +91,5 @@ MonoBehaviour:
     parrySlowScale: 0.2
     parrySlowDuration: 0.1
   counterMultiplier: 1
+  poiseMultiplier: 1
   feelProfile: {fileID: 11400000, guid: d76d2ab4375a4e5438d866b205349f6a, type: 2}

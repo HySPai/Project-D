@@ -3309,7 +3309,6 @@ GameObject:
   - component: {fileID: 561877462928896521}
   - component: {fileID: 6525368404550448825}
   - component: {fileID: 1119408013213637994}
-  - component: {fileID: 34895365783014304}
   - component: {fileID: 3598550504045182343}
   m_Layer: 6
   m_Name: Player
@@ -3444,7 +3443,6 @@ MonoBehaviour:
   stance: {fileID: 6525368404550448825}
   gamePlayView: {fileID: 0}
   squashStretch: {fileID: 1119408013213637994}
-  rollAfterimage: {fileID: 34895365783014304}
   dustTrigger: {fileID: 3598550504045182343}
 --- !u!114 &6237013157365418999
 MonoBehaviour:
@@ -3687,22 +3685,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSquashStretch
   config: {fileID: 11400000, guid: 16c759d8c7bffa84086a85ede5740413, type: 2}
   squashTarget: {fileID: 6057700272462416839}
---- !u!114 &34895365783014304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6101746182165348096}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f342c85cdf2a8ec41971e040c7a20961, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerRollAfterimage
-  config: {fileID: 11400000, guid: 13a162d80a59bc248939fdb7ff78d673, type: 2}
-  source: {fileID: 9097142890246260652}
-  ghostPrefab: {fileID: 2700613844686719586, guid: 29225020d1eb94c459ee960212b64e68,
-    type: 3}
 --- !u!114 &3598550504045182343
 MonoBehaviour:
   m_ObjectHideFlags: 0

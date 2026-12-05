@@ -18,7 +18,6 @@ public class PlayerController : CharacterControllerBase
 
     [Header("Feel")]
     [SerializeField] private PlayerSquashStretch squashStretch;
-    [SerializeField] private PlayerRollAfterimage rollAfterimage;
     [SerializeField] private PlayerDustTrigger dustTrigger;
 
     private const float RunInputEpsilon = 0.01f;
@@ -53,7 +52,6 @@ public class PlayerController : CharacterControllerBase
         if (caster != null) caster.Initialize(state, this, combat);
         stance.Initialize(state, anim, combat, guard);
         if (squashStretch != null) squashStretch.Initialize(state, movement, combat);
-        if (rollAfterimage != null) rollAfterimage.Initialize(state);
         if (dustTrigger != null) dustTrigger.Initialize(state, movement, anim);
     }
 
@@ -155,7 +153,6 @@ public class PlayerController : CharacterControllerBase
         movement.SetInput(Vector2.zero);
         if (rumble != null) rumble.Stop();
         if (squashStretch != null) squashStretch.ResetPose();
-        if (rollAfterimage != null) rollAfterimage.ResetGhosts();
     }
 
     private void OnDestroy()

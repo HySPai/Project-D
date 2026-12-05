@@ -102,6 +102,15 @@ public class PlayerAnimation : CharacterAnimationBase
         animator.CrossFadeInFixedTime(stateHash, fadeDuration, guardLayerIndex, 0f);
     }
 
+    /// <summary>True when the Guard layer is fully in the given state and not transitioning.</summary>
+    public bool IsGuardSettledIn(int stateHash)
+    {
+        if (animator == null || guardLayerIndex < 0) return false;
+        if (animator.IsInTransition(guardLayerIndex)) return false;
+
+        return animator.GetCurrentAnimatorStateInfo(guardLayerIndex).shortNameHash == stateHash;
+    }
+
     /// <summary>Normalized time of the given action state on the action layer, or -1 when that state is not playing.</summary>
     public float GetActionNormalizedTime(int stateHash)
     {

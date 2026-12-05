@@ -28,6 +28,8 @@ MonoBehaviour:
   runResumeStamina: 20
   moveInputDeadzone: 0
   moveAnimSpeedThreshold: 0.15
+  moveAcceleration: 20
+  moveDeceleration: 30
   rollCancelNormalizedTime: 0.55
   rollCancelBlendTime: 0.2
   rollExitSpeedRatio: 1

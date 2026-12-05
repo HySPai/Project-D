@@ -58,7 +58,7 @@ public class GuardData
     public float blockArc = 120f;
     public float blockedDamageRatio = 1f;
     public float staminaPerBlockedPoint = 0.8f;
-    public float moveSpeedMultiplier = 0.5f;
+    public float moveSpeedMultiplier = 0.2f;
     public float blockInvulnerability = 0.12f;
     public float mediumBlockPoints = 15f;
     public float heavyBlockPoints = 30f;
@@ -70,6 +70,8 @@ public class GuardData
 
     [Header("Parry")]
     public bool canParry = true;
+    public float parryDoubleTapWindow = 0.3f;
+    public float parryDuration = 0.6f;
     public float parryWindow = 0.15f;
     public float parryStaminaCost = 10f;
     public float parryCooldown = 0.4f;

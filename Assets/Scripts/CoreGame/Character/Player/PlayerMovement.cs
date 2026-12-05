@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-/// <summary>Camera-relative player locomotion, rotation, roll with early cancel, and backstep.</summary>
+/// <summary>Camera-relative player locomotion with acceleration and deceleration, rotation, roll with early cancel, and backstep.</summary>
 public class PlayerMovement : CharacterMovementBase
 {
     private CharacterController cc;
@@ -10,6 +10,7 @@ public class PlayerMovement : CharacterMovementBase
     private PlayerCombat combat;
     private PlayerCamera playerCamera;
     private PlayerGuard guard;
+    private Vector3 lastMoveDirection;
 
     private const string DefaultBackstepAnimation = "Backstep_Main";
     private static readonly int RollStateHash = Animator.StringToHash(CharacterAnimations.RollForward.name);
@@ -33,32 +34,65 @@ public class PlayerMovement : CharacterMovementBase
     {
         if (state == null || state.IsDead) return;
 
-        if (state.IsRolling && !TryCancelRoll()) return;
+        if (state.IsRolling && !TryCancelRoll())
+        {
+            CarryRollMomentum();
+            return;
+        }
 
-        if (state.ApplyRootMotion) return;
+        if (state.ApplyRootMotion)
+        {
+            ClearMomentum();
+            return;
+        }
 
         if (!state.CanMove)
         {
+            ClearMomentum();
             cc.Move(state.GetGravityDelta());
             return;
         }
 
         float moveAmount = state.GetMoveAmount(input);
         Vector3 move = moveAmount > 0f ? playerCamera.GetMoveDirection(input) : Vector3.zero;
+        move.y = 0f;
 
         if (move.sqrMagnitude > 0.001f)
+        {
             move.Normalize();
+            lastMoveDirection = move;
+        }
+        else
+        {
+            move = Vector3.zero;
+        }
 
         HandleRunStamina(moveAmount);
         UpdateMoveSpeed(moveAmount);
 
         anim.SetMoving(state.CurrentMoveSpeed > state.MoveAnimSpeedThreshold);
 
-        Vector3 horizontalDelta = move * (state.CurrentMoveSpeed * Time.deltaTime);
+        Vector3 travel = move.sqrMagnitude > 0f ? move : lastMoveDirection;
+        Vector3 horizontalDelta = travel * (state.CurrentMoveSpeed * Time.deltaTime);
         horizontalDelta = state.ResolveEdgeGuard(horizontalDelta);
         cc.Move(horizontalDelta + state.GetGravityDelta());
 
         HandleRotation(move);
+    }
+
+    private void CarryRollMomentum()
+    {
+        Vector3 forward = transform.forward;
+        forward.y = 0f;
+        if (forward.sqrMagnitude > 0.001f) lastMoveDirection = forward.normalized;
+
+        state.SetCurrentMoveSpeed(state.MoveSpeed * state.RollExitSpeedRatio);
+    }
+
+    private void ClearMomentum()
+    {
+        state.SetTargetMoveSpeed(0f);
+        state.SetCurrentMoveSpeed(0f);
     }
 
     private void HandleRotation(Vector3 move)
@@ -94,7 +128,8 @@ public class PlayerMovement : CharacterMovementBase
         targetSpeed *= state.WadeSpeedMultiplier;
 
         state.SetTargetMoveSpeed(targetSpeed);
-        state.SetCurrentMoveSpeed(targetSpeed);
+        state.SetCurrentMoveSpeed(PlayerState.StepMoveSpeed(
+            state.CurrentMoveSpeed, targetSpeed, state.MoveAcceleration, state.MoveDeceleration, Time.deltaTime));
     }
 
     public override void Roll()

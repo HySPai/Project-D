@@ -22,6 +22,8 @@ public class SO_PlayerStats : CharacterStats
     [Header("Locomotion")]
     [Range(0f, 0.5f)] public float moveInputDeadzone = 0f;
     public float moveAnimSpeedThreshold = 0.15f;
+    public float moveAcceleration = 20f;
+    public float moveDeceleration = 30f;
 
     [Header("Roll")]
     [Range(0f, 1f)] public float rollCancelNormalizedTime = 0.55f;

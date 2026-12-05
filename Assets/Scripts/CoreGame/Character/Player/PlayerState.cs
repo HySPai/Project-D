@@ -262,6 +262,16 @@ public class PlayerState : CharacterStateBase
     #region Locomotion
     public float MoveInputDeadzone => playerStats.moveInputDeadzone;
     public float MoveAnimSpeedThreshold => playerStats.moveAnimSpeedThreshold;
+    public float MoveAcceleration => playerStats.moveAcceleration;
+    public float MoveDeceleration => playerStats.moveDeceleration;
+
+    /// <summary>Moves current toward target by acceleration (rising) or deceleration (falling) times dt; a rate of 0 snaps.</summary>
+    public static float StepMoveSpeed(float current, float target, float acceleration, float deceleration, float dt)
+    {
+        float rate = target >= current ? acceleration : deceleration;
+        if (rate <= 0f) return target;
+        return Mathf.MoveTowards(current, target, rate * dt);
+    }
 
     /// <summary>Stick magnitude with the deadzone removed and rescaled, then mapped so FullSpeedInputThreshold reaches 1.</summary>
     public float GetMoveAmount(Vector2 input)

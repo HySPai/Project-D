@@ -1,10 +1,13 @@
 using DG.Tweening;
 using UnityEngine;
 
-/// <summary>Guard, block and parry for the player's current weapon, driving the Guard animator layer.</summary>
+/// <summary>Guard while held, parry on a double press of guard, and block resolution for the current weapon, driving the Guard animator layer.</summary>
 public class PlayerGuard : MonoBehaviour
 {
     private const float GuardFade = 0.1f;
+    private const float MovingGuardInFade = 0.2f;
+    private const float MovingGuardOutFade = 0.25f;
+    private static readonly int GuardEmptyHash = Animator.StringToHash("Guard_Empty");
     private const float ReactionFade = 0.05f;
     private const float MinSlowScale = 0.05f;
     private const float AbsorbEpsilon = 0.0001f;
@@ -15,6 +18,8 @@ public class PlayerGuard : MonoBehaviour
 
     private bool guardIntent;
     private float parryWindowEnd = float.NegativeInfinity;
+    private float parryActionEnd = float.NegativeInfinity;
+    private float lastGuardPressTime = float.NegativeInfinity;
     private float nextParryTime;
     private float brokenUntil;
     private Tween slowMotionTween;
@@ -26,6 +31,7 @@ public class PlayerGuard : MonoBehaviour
     public bool IsGuarding => guardIntent;
     public bool IsBroken => Time.time < brokenUntil;
     public bool IsParryWindowOpen => Time.time <= parryWindowEnd;
+    public bool IsParrying => Time.time < parryActionEnd;
 
     public bool IsGuardActive =>
         guardIntent
@@ -40,9 +46,12 @@ public class PlayerGuard : MonoBehaviour
         get
         {
             GuardData data = Data;
-            return IsGuardActive && data != null ? data.moveSpeedMultiplier : 1f;
+            if (!IsGuardActive || data == null) return 1f;
+            return IsParrying ? 0f : data.moveSpeedMultiplier;
         }
     }
+
+    private bool IsMoving => state != null && state.CurrentMoveSpeed > state.MoveAnimSpeedThreshold;
 
     private GuardData Data
     {
@@ -70,6 +79,8 @@ public class PlayerGuard : MonoBehaviour
         KillSlowMotion();
         guardIntent = false;
         parryWindowEnd = float.NegativeInfinity;
+        parryActionEnd = float.NegativeInfinity;
+        lastGuardPressTime = float.NegativeInfinity;
         nextParryTime = 0f;
         brokenUntil = 0f;
     }
@@ -85,7 +96,7 @@ public class PlayerGuard : MonoBehaviour
                        && !state.IsRolling
                        && !IsBroken;
 
-        bool wantGuard = held && allowed;
+        bool wantGuard = (held || pressed || IsParrying) && allowed;
 
         if (wantGuard && !guardIntent)
             BeginGuard(data);
@@ -93,33 +104,70 @@ public class PlayerGuard : MonoBehaviour
             EndGuard(data);
 
         if (pressed && wantGuard)
-            TryOpenParry(data);
+            RegisterGuardPress(data);
+
+        if (data != null)
+            SkipStandingTransitionWhileMoving(data);
+    }
+
+    private void SkipStandingTransitionWhileMoving(GuardData data)
+    {
+        if (!IsMoving) return;
+
+        GuardStateHashes guardSet = HashesFor(data);
+        if (guardIntent && anim.IsGuardSettledIn(guardSet.up))
+            anim.CrossFadeGuard(guardSet.loco, MovingGuardInFade);
+        else if (!guardIntent && anim.IsGuardSettledIn(guardSet.down))
+            anim.CrossFadeGuard(GuardEmptyHash, MovingGuardOutFade);
+    }
+
+    private void RegisterGuardPress(GuardData data)
+    {
+        if (Time.time - lastGuardPressTime <= data.parryDoubleTapWindow)
+        {
+            lastGuardPressTime = float.NegativeInfinity;
+            TryParry(data);
+            return;
+        }
+
+        lastGuardPressTime = Time.time;
     }
 
     private void BeginGuard(GuardData data)
     {
         guardIntent = true;
-        anim.CrossFadeGuard(HashesFor(data).up, GuardFade);
+
+        GuardStateHashes guardSet = HashesFor(data);
+        if (IsMoving)
+            anim.CrossFadeGuard(guardSet.loco, MovingGuardInFade);
+        else
+            anim.CrossFadeGuard(guardSet.up, GuardFade);
     }
 
     private void EndGuard(GuardData data)
     {
         guardIntent = false;
         parryWindowEnd = float.NegativeInfinity;
+        parryActionEnd = float.NegativeInfinity;
 
-        if (data != null)
+        if (IsMoving)
+            anim.CrossFadeGuard(GuardEmptyHash, MovingGuardOutFade);
+        else if (data != null)
             anim.CrossFadeGuard(HashesFor(data).down, GuardFade);
     }
 
-    private void TryOpenParry(GuardData data)
+    private void TryParry(GuardData data)
     {
         if (!data.canParry) return;
+        if (IsParrying) return;
         if (Time.time < nextParryTime) return;
         if (!state.HasEnoughStamina(data.parryStaminaCost)) return;
 
         state.DrainStamina(data.parryStaminaCost);
         parryWindowEnd = Time.time + data.parryWindow;
+        parryActionEnd = Time.time + data.parryDuration;
         nextParryTime = Time.time + data.parryCooldown;
+        anim.CrossFadeGuard(HashesFor(data).parry, ReactionFade);
     }
 
     public bool TryAbsorb(ref DamageInfo info, out DamageResult absorbed)
@@ -183,7 +231,6 @@ public class PlayerGuard : MonoBehaviour
     private void HandleParry(in DamageInfo info, GuardData data)
     {
         parryWindowEnd = float.NegativeInfinity;
-        anim.CrossFadeGuard(HashesFor(data).parry, ReactionFade);
 
         CharacterStateBase attackerState = info.attacker != null ? info.attacker.GetState : null;
         if (attackerState != null)
@@ -216,6 +263,7 @@ public class PlayerGuard : MonoBehaviour
     {
         brokenUntil = Time.time + duration;
         parryWindowEnd = float.NegativeInfinity;
+        parryActionEnd = float.NegativeInfinity;
 
         combat.DisableAllDamageColliders();
 
@@ -264,6 +312,7 @@ public class PlayerGuard : MonoBehaviour
 public readonly struct GuardStateHashes
 {
     public readonly int up;
+    public readonly int loco;
     public readonly int down;
     public readonly int parry;
     public readonly int blockLight;
@@ -275,6 +324,7 @@ public readonly struct GuardStateHashes
     public GuardStateHashes(string animationSet)
     {
         up = Animator.StringToHash(StateName(animationSet, "Up"));
+        loco = Animator.StringToHash(StateName(animationSet, "Loco"));
         down = Animator.StringToHash(StateName(animationSet, "Down"));
         parry = Animator.StringToHash(StateName(animationSet, "Parry"));
         blockLight = Animator.StringToHash(StateName(animationSet, "BlockLight"));
