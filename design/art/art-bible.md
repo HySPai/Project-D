@@ -2,10 +2,10 @@
 
 > **Status**: Draft
 > **Owned By**: art-director
-> **Last Updated**: 2026-12-04
+> **Last Updated**: 2026-12-05
 > **Art Director Sign-Off (AD-ART-BIBLE)**: SKIPPED 2026-10-18 — solo mode
 
-> **Quyết định 2026-12-04 (người dùng chọn): nhìn "vẽ tay".** Nét mực mỏng nâu ấm (`#45342A`, không đen) quanh vật thể, rung nhẹ; ramp sáng 3 tông phẳng với mép cọ; hạt giấy và sẫm mép kiểu màu nước; lớp mây mỏng bán trong suốt trôi giữa camera và mặt đất, tan quanh người chơi; VFX nét cọ 2 tông. **Không gạch bút chì (hatching) ở bất cứ đâu.** Quyết định này thay luật "không outline" ở mục 9 (tham chiếu 1, 4). Tường vẫn không bao giờ trong suốt; mây và mực không được làm lộ hay che lối ẩn, và không bao giờ phủ người chơi. Thông số triển khai: `design/art/hand-drawn-visual-pass.md`.
+> **Quyết định 2026-12-05 (người dùng chọn): 3D painterly, ấm và sống.** Hình khối và ánh sáng theo Death's Door: khối low-poly vát, gradient mềm, nắng thấp, bóng đổ dài mềm, tilt-shift, vignette. Màu theo luật riêng của bible: **"Ấm là thứ còn sống; lạnh là thứ đã chết hoặc đang săn"** (mục 1). **Không** nét mực hay outline, **không** hạt giấy, **không** lấm tấm nét cọ, không gạch bút chì, không lớp mây giữa camera và mặt đất; mặt sàn không có hạt (SSAO tắt, không noise); **không vết ố** (cùng ngày, người dùng bỏ vì mảng tối đọc thành bẩn/đốm đen: `_StainCoverage` 0 trên mọi họ vật liệu). Lý do: tông truyện luôn ấm; chủ đề tái sinh (Mẫu Địa); cây cỏ chiếm lại tàn tích của **người** (bê tông, đường ray, toa tàu, máy gỉ, cáp Mạch Ngầm), không phải đá gothic; động vật ấm dễ thương đối lập côn trùng lạnh mang một điểm cam. Thay quyết định "vẽ tay" 2026-12-04. Tường vẫn không bao giờ trong suốt; bóng tán không được làm lộ hay che lối ẩn. Thông số triển khai: `design/art/hand-drawn-visual-pass.md`.
 
 `/art-bible` writes these nine sections in this order and replaces each
 section's `[To be designed]` line as that section is approved. A section still
@@ -126,6 +126,32 @@ Mỗi trạng thái phải khác hẳn nhau khi nhìn lướt. Ánh sáng chung:
 
 Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đêm sáng hơn, tách khỏi bóng.
 
+Bảng trên là màu **ngữ nghĩa** (nhận diện, UI, VFX). Màu nhập vào shader cho môi trường và nhân vật ở hai bảng dưới; chúng là giá trị đầu vào, sẽ còn qua ánh sáng, bóng và grade.
+
+**Màu vật liệu môi trường (painterly)** (2026-12-05, đang áp trong Unity)
+
+Hex sRGB, nhập vào `SG_Lit_HandDrawn`. Vết ố tắt trên mọi họ (`_StainCoverage` 0; tính năng shader còn nhưng không dùng).
+
+| Vật liệu | Họ dùng | `_BaseColor` | `_ShadowColor` | `_Saturation` | Ghi chú |
+|---|---|---|---|---|---|
+| Bê tông lạnh | tường, bệ, đá nghỉ | #B4BAB8; bậc sẫm hơn #A2A9A8 | #6A868A | 0.80 | Thứ đã chết: lạnh, bão hòa thấp nhất |
+| Rêu lá | mặt cỏ, rêu | #7C9450 | #5E8476 | 1.0 | Cây chiếm lại: sống, ấm |
+| Rêu lá (tán) | tán lá, bụi | #6B8A48 | #5E8476 | 1.0 | Tối hơn mặt cỏ một bậc |
+| Đất | lối đất | #7E6B50 | #567C8A | 0.9 | |
+| Gỉ sét | kim loại, máy cũ, gai | #8A5F45 | #55606A | 0.85 | `_SpecStrength` 0.15 |
+| Gỗ | gỗ người sống dùng: khúc gỗ, làng | #8E6A44 | #7A6A66 | 0.95 | |
+| Vải vá | vải | #A8875E | #7E7A74 | 1.0 | Chữ ký phe sống |
+
+**Màu vật liệu nhân vật**
+
+| Nhóm | `_Saturation` | `_ShadowColor` | Rim | `_HighlightStrength` | Ghi chú |
+|---|---|---|---|---|---|
+| Hiệp sĩ chó | 1.05 | #9A8076 (ấm) | #FFD9A0, 0.40 | 0.30 | Sống: bão hòa cao hơn môi trường |
+| Côn trùng | 0.80 | #4E5F72 | #A8C0D0 (lạnh), 0.15 | | Giữ đúng một điểm cam HDR #FF5A1F |
+| Vua Nhện | 0.80 | #4A5A6E | #A8C0D0, 0.15 | | Theo nhóm côn trùng |
+
+**Grade toàn cảnh** (Global Volume): saturation −6; split toning highlight #EBD6A8, shadow #4F6E68; exposure +0.15; tilt-shift DOF Gaussian 14–19 m; vignette 0.32; SSAO tắt (gây hạt). Chi tiết ở `design/art/hand-drawn-visual-pass.md`.
+
 **Màu ngữ nghĩa**
 - Đỏ sẫm: máu, sát thương; không bao giờ phát sáng.
 - Cam: nguy hiểm, hit feedback; nhỏ, sắc, nháy nhanh.
@@ -136,9 +162,11 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 - Trắng: chỉ hit flash 1–2 frame.
 
 **Nhiệt độ theo vùng**
-- Làng Mái Vá: 2700–3200K, amber và nâu, bóng ngả nâu đỏ.
-- Rừng vùng 1: ~4500K, nền chuẩn của game.
-- Tàn tích bê tông: 5500–6500K, giữ vài điểm ấm làm mỏ neo.
+- Rừng vùng 1: ~4500K, nền chuẩn của game; lục ấm, nắng lốm đốm qua tán (bóng tán trên mặt đất thay cho bóng mây).
+- Làng Mái Vá: amber 2700–3200K, vải nhiều màu, bóng ngả nâu đỏ.
+- Tàn tích bê tông trên mặt đất: 5500–6500K, giữ vài điểm ấm làm mỏ neo.
+- Tàn tích sâu, hầm tối: sương teal; nguồn sáng duy nhất là ánh Mạch Ngầm.
+- Đêm: teal trầm; lửa tạo thành một "phòng" ấm.
 - Đấu trường boss: nền xanh đêm lạnh sâu, key ấm chỉ trên hiệp sĩ, cộng một nguồn "giả ấm" riêng của boss (màu cụ thể ở `/asset-spec`).
 - Vùng 2: để trống.
 
@@ -212,7 +240,7 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 - Màu lấy từ bảng mục 4; mỗi vật liệu một swatch gốc để giữ nhất quán.
 - Không PBR, không normal map chi tiết, không texture ảnh chụp. Hình khối vẫn gánh chi tiết lớn.
 - Bóng và AO vẽ nhẹ vào texture, không vẽ hướng sáng cố định quá mạnh để còn chịu ánh sáng ấm/lạnh theo vùng.
-- Shader, nét mực, giấy, mây: theo `design/art/hand-drawn-visual-pass.md` (2026-12-04). Không gạch bút chì.
+- Shader, bóng tán, post: theo `design/art/hand-drawn-visual-pass.md` (2026-12-05). Không nét mực, không outline, không hạt giấy, không lấm tấm nét cọ, không vết ố, không gạch bút chì.
 - Đánh đổi: tốn công gấp nhiều lần atlas phẳng với một dev. Giảm chi phí bằng bộ texture tileable vẽ tay dùng lại (bê tông, gỗ, đất, rêu, vải) và trim sheet; vẽ riêng chỉ cho vật anh hùng (bàn thờ, mái vá, Ngưỡng, toa nhận diện). Ngân sách cụ thể ở mục 8.
 
 **Độ đọc nhân vật trên nền**
@@ -400,7 +428,7 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 - Mesh skinned trên màn hình ≤ 30. Hiệp sĩ menu dùng asset gameplay; chỉ làm biến thể `_Menu` nếu test cận thấy thiếu.
 
 **Material slot**
-- Prop và module môi trường: 1. Nhân vật, quái: ≤ 2. Boss: ≤ 3. Mỗi slot nhân lên ở mọi pass (main, shadow, depth, outline).
+- Prop và module môi trường: 1. Nhân vật, quái: ≤ 2. Boss: ≤ 3. Mỗi slot nhân lên ở mọi pass (main, shadow, depth, viền xuyên tường).
 
 **Nén và import texture**
 - BC7 cho albedo vẽ tay và UI; BC1 chỉ cho tileable đục ít chuyển màu, sau khi so mắt; BC4 cho mask/noise. Không Crunch.
@@ -465,22 +493,29 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 
 > Tham chiếu để lấy kỹ thuật và quy tắc, không lấy vẻ ngoài. Quái và boss hiện có trong project là demo, không làm tham chiếu. Mục 1–8 ưu tiên hơn tham chiếu.
 
+**Hai ảnh hưởng chính (người dùng chọn 2026-12-05)**
+- **Death's Door: chỉ lấy hình khối và ánh sáng.** Khối low-poly vát, gradient mềm, nắng thấp, bóng đổ dài mềm, tilt-shift, vignette. Không lấy bảng màu xám-trầm của game đó.
+- **Hơi ấm và sự sống: lấy từ luật riêng của bible** (mục 1, "Ấm là thứ còn sống; lạnh là thứ đã chết hoặc đang săn"). Màu do mục 4 quyết, không do tham chiếu.
+- Không sao chép asset, nhân vật, bố cục màn chơi hay prop đặc trưng của bất kỳ tham chiếu nào.
+- Đã bỏ: nét mực/outline, hạt giấy, lấm tấm nét cọ, vết ố màu nước, lớp mây trên trời.
+
 **1. Ảnh truyện tranh chó nhỏ tai to, khăn quàng, kiếm sau lưng (người dùng gửi)**
 - Lấy: tỉ lệ đầu to, vóc nhỏ giữa thế giới quá khổ; tai là kênh cảm xúc chính; thứ tự nhận diện tai → khăn → kiếm chéo lưng.
-- Tránh: chỉ là tham chiếu tinh thần; không vẽ lại dáng tai, hoa văn khăn, vệt màu mặt, giống chó, nét mực. Màu theo mục 4. Không nét viền truyện tranh trong 3D, không outline toàn thân. *(Thay bởi quyết định 2026-12-04: có nét mực mỏng nâu ấm; vẫn không nét đậm kiểu truyện tranh. Xem `design/art/hand-drawn-visual-pass.md`.)*
+- Tránh: chỉ là tham chiếu tinh thần; không vẽ lại dáng tai, hoa văn khăn, vệt màu mặt, giống chó, nét mực. Màu theo mục 4. Không nét viền truyện tranh trong 3D, không outline, không nét mực (quyết định 2026-12-05).
 - Phép thử: tô đen silhouette hiệp sĩ và nhân vật trong ảnh; gần trùng thì sửa tai hoặc khăn.
 
-**2. Death's Door: máu và hit feedback**
-- Lấy: hitstop vài frame, hit flash trắng 1–2 frame, rung camera nhỏ có hướng; máu là chấm sẫm bắn rồi rơi, decal mờ dần; quái chết tan biến khép gọn mỗi pha; nền giao tranh tương phản thấp để đòn nổi.
-- Tránh: không quạ/chim làm nhân vật chính; không chủ đề thu hồn, văn phòng, cánh cửa; không bảng màu xám đen gần đơn sắc; không u ám trùm cả màn.
+**2. Death's Door: hình khối, ánh sáng, máu và hit feedback**
+- Lấy (hình và sáng): khối low-poly vát cạnh, chuyển sáng-tối gradient mềm; nắng thấp, bóng đổ dài mềm; tilt-shift làm mờ phần xa; vignette tối ở góc.
+- Lấy (đấu): hitstop vài frame, hit flash trắng 1–2 frame, rung camera nhỏ có hướng; máu là chấm sẫm bắn rồi rơi, decal mờ dần; quái chết tan biến khép gọn mỗi pha; nền giao tranh tương phản thấp để đòn nổi.
+- Tránh: không lấy màu (màu theo mục 4); không quạ/chim làm nhân vật chính; không chủ đề thu hồn, văn phòng, cánh cửa; không bảng màu xám đen gần đơn sắc; không u ám trùm cả màn; không kiến trúc đá gothic (tàn tích là của người: bê tông, ray, toa, máy); không sao chép asset, nhân vật, bố cục màn.
 
 **3. Tunic: khám phá isometric**
 - Lấy: camera iso cố định kiểu diorama, mỗi khung là một "phòng" đọc trọn; lối tắt vòng về nơi đã qua; lối ẩn lộ bằng hình khối và ánh sáng; HUD tối giản khi khám phá.
-- Tránh: không cáo, không anh hùng tí hon áo xanh lá kiếm khiên; không ngôn ngữ giả, không sách hướng dẫn trong game; không low-poly màu phẳng; không giấu lối sau tường/mái camera nhìn xuyên được; không tilt-shift mạnh.
+- Tránh: không cáo, không anh hùng tí hon áo xanh lá kiếm khiên; không ngôn ngữ giả, không sách hướng dẫn trong game; không low-poly màu phẳng; không giấu lối sau tường/mái camera nhìn xuyên được; tilt-shift chỉ làm mờ phần xa khung (14–19 m), người chơi và vùng giao tranh luôn sắc.
 
 **4. Tranh nền Ghibli (Kazuo Oga) và tàn tích phủ cây trong *Laputa: Castle in the Sky*: hậu nhân loại bị cây cỏ chiếm lại**
 - Lấy: cấu trúc người xưa vuông, quá khổ bị rễ, rêu, dây leo phủ từ dưới lên; nắng xiên qua tán thành vệt ấm hẹp dẫn mắt; rêu trên mặt ngang, gỉ chảy dọc; xanh lá ngả ấm; mất mát kèm dấu sống.
-- Tránh: không chép robot làm vườn cho máy; không nét nhân vật anime hay cel-shading cứng (ramp 3 tông mép cọ mềm theo quyết định 2026-12-04 là được); không lá nhỏ li ti (mảng lớn, không nhiễu < ~4 px); không lâu đài bay, tinh thể, phép màu.
+- Tránh: không chép robot làm vườn cho máy; không nét nhân vật anime hay cel-shading cứng (dùng gradient mềm theo quyết định 2026-12-05); không lá nhỏ li ti (mảng lớn, không nhiễu < ~4 px); không lâu đài bay, tinh thể, phép màu.
 
 **5. Texture vẽ tay kiểu Blizzard (*World of Warcraft*): kỹ thuật albedo**
 - Lấy: albedo nét cọ lớn, không PBR; sáng tối và AO vẽ nhẹ, mép trên sáng lên để tách khối dưới camera cao; tileable và trim dùng chung, vật anh hùng vẽ riêng; mỗi vật liệu một swatch gốc.
@@ -488,7 +523,7 @@ Phụ: kem #F2E4C4 (mõm, chữ UI, lõi Ngưỡng); xanh áo chẽn = xanh đê
 
 **6. Ảnh style hiệp sĩ giữa tàn tích (người dùng gửi, 2026-10-31): `design/art/style/style-ruins-fox-knight.webp`**
 - Kèm bảng thiết kế nhân vật `design/art/style/character-sheet-fox-knight.webp` (model 3D hiện tại dựng từ bảng này).
-- Lấy: không khí và độ mềm của ảnh — tàn tích đá tròn cạnh phủ rêu, sương nhẹ phía sau, nắng ấm xiên, xanh lá ngả ấm, mảng màu lớn mềm; trang phục hiện tại của hiệp sĩ: lông nâu be, mõm kem, áo choàng và khăn đỏ mận sẫm, áo xanh nhạt, đai da nâu.
+- Lấy: không khí và độ mềm của ảnh (vật liệu tàn tích vẫn theo mục 6: bê tông, ray, toa, máy; không đá gothic) — khối tròn cạnh phủ rêu, sương nhẹ phía sau, nắng ấm xiên, xanh lá ngả ấm, mảng màu lớn mềm; trang phục hiện tại của hiệp sĩ: lông nâu be, mõm kem, áo choàng và khăn đỏ mận sẫm, áo xanh nhạt, đai da nâu.
 - Lưu ý: trang phục này khác mục 5 (khăn xanh navy, lông vàng nâu `#A56F34`); cần chốt lại mục 4–5 theo bảng nhân vật mới.
 
 **Chưa có tham chiếu ngoài**

@@ -64,13 +64,13 @@ Material:
     - _HatchStrength: 0.45
     - _HatchThreshold: 0.5
     - _HatchWidth: 0.3
-    - _HighlightStrength: 0.55
+    - _HighlightStrength: 0.25
     - _HighlightThreshold: 0.82
     - _HitFlash: 0
-    - _LightInfluence: 0.6
-    - _PaintColorVariation: 0.11
-    - _PaintScale: 10
-    - _PaintStrength: 0.24
+    - _LightInfluence: 1
+    - _PaintColorVariation: 0
+    - _PaintScale: 3
+    - _PaintStrength: 0
     - _PaintWorld: 1
     - _QueueControl: 0
     - _QueueOffset: 0
@@ -83,16 +83,20 @@ Material:
     - _RimLightMask: 0.6
     - _RimPower: 2.6
     - _RimSoftness: 0.3
-    - _RimStrength: 0.25
-    - _Saturation: 0.95
+    - _RimStrength: 0.1
+    - _Saturation: 1
     - _ShadowReceive: 0.85
     - _ShadowThreshold: 0.42
-    - _Softness: 0.22
+    - _Softness: 0.45
     - _SpecSize: 0.12
     - _SpecSoftness: 0.18
     - _SpecStrength: 0
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
+    - _StainCoverage: 0
+    - _StainEdge: 0.02
+    - _StainRim: 0.25
+    - _StainScale: 2.5
     - _Surface: 0
     - _WindScale: 0.5
     - _WindSpeed: 1.6
@@ -101,18 +105,19 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 0.37254903, g: 0.56078434, b: 0.30588236, a: 1}
+    - _BaseColor: {r: 0.41960785, g: 0.5411765, b: 0.28235295, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _HatchColor: {r: 0.52, g: 0.41999996, b: 0.58, a: 1}
-    - _HighlightColor: {r: 1.1, g: 1.06, b: 0.88, a: 1}
+    - _HighlightColor: {r: 1.06, g: 1.02, b: 0.92, a: 1}
     - _HitFlashColor: {r: 1, g: 1, b: 1, a: 1}
     - _MidColor: {r: 1, g: 1, b: 1, a: 1}
     - _RevealAxis: {r: 0, g: 1, b: 0, a: 0}
     - _RevealEdgeColor: {r: 2.4, g: 1.6, b: 0.6, a: 1}
     - _RevealRange: {r: 0, g: 1, b: 0, a: 0}
     - _RimColor: {r: 1, g: 0.88, b: 0.62, a: 1}
-    - _ShadowColor: {r: 0.52156866, g: 0.5921569, b: 0.65882355, a: 1}
+    - _ShadowColor: {r: 0.36862746, g: 0.5176471, b: 0.4627451, a: 1}
     - _SpecColor: {r: 1, g: 0.96999997, b: 0.88, a: 1}
+    - _StainColor: {r: 0.72, g: 0.7, b: 0.6, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &8933410106784201401

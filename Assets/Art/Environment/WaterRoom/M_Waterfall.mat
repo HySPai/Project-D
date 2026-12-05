@@ -63,11 +63,11 @@ Material:
     - _StreakScaleX: 7
     - _StreakScaleY: 0.35
     - _StreakSoftness: 0.02
-    - _StreakStrength: 0.6
+    - _StreakStrength: 0.5
     - _StreakThreshold: 0.8
     m_Colors:
-    - _BottomColor: {r: 0.24313726, g: 0.43529412, b: 0.4627451, a: 1}
-    - _FoamColor: {r: 0.8901961, g: 0.91764706, b: 0.8862745, a: 1}
-    - _TopColor: {r: 0.4862745, g: 0.6901961, b: 0.65882355, a: 1}
+    - _BottomColor: {r: 0.23137255, g: 0.34117648, b: 0.3254902, a: 1}
+    - _FoamColor: {r: 0.8509804, g: 0.8745098, b: 0.827451, a: 1}
+    - _TopColor: {r: 0.49411765, g: 0.6117647, b: 0.5647059, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

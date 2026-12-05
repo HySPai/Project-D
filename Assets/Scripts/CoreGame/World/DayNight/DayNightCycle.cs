@@ -30,6 +30,11 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private Gradient sunHourTint;
     [SerializeField] private Gradient ambientHourTint;
 
+    [Header("Ambient Gradient")]
+    [SerializeField] private bool useGradientAmbient = true;
+    [SerializeField] private Color ambientEquatorTint = new Color(0.62f, 0.64f, 0.58f, 1f);
+    [SerializeField] private Color ambientGroundTint = new Color(0.34f, 0.30f, 0.24f, 1f);
+
     private float hour;
     private bool paused;
 
@@ -87,8 +92,27 @@ public class DayNightCycle : MonoBehaviour
         }
 
         Color ambient = ambientColor.Evaluate(sunDot) * ambientHourTint.Evaluate(hour / DayNightMath.HoursPerDay);
-        RenderSettings.ambientLight = ambient;
+        ApplyAmbient(ambient);
         Shader.SetGlobalColor(GlobalAmbientColorId, ambient);
+    }
+
+    /// <summary>
+    /// Sky ambient from the day gradients; with the gradient option on, the equator and ground follow it through fixed
+    /// tints so shadow sides keep a cool top and a warm, darker underside at every hour.
+    /// </summary>
+    private void ApplyAmbient(Color sky)
+    {
+        if (!useGradientAmbient)
+        {
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = sky;
+            return;
+        }
+
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = sky;
+        RenderSettings.ambientEquatorColor = sky * ambientEquatorTint;
+        RenderSettings.ambientGroundColor = sky * ambientGroundTint;
     }
 
     private static void SetLightActive(Light light, bool active)

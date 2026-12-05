@@ -31,6 +31,13 @@ g.float("_PaintStrength", "Brush Strength", 0.12, (0, 0.5))
 g.float("_PaintColorVariation", "Brush Color Variation", 0.06, (0, 0.4))
 g.float("_PaintWorld", "Brush Space (0 UV, 1 World)", 1, (0, 1))
 
+g.category("Watercolour Stains")
+g.color("_StainColor", "Stain Color (multiply, alpha = amount)", (0.72, 0.70, 0.60, 1))
+g.float("_StainCoverage", "Stain Coverage (0 off)", 0, (0, 1))
+g.float("_StainScale", "Stain Size (m)", 2.5, (0.2, 12))
+g.float("_StainEdge", "Stain Edge Band", 0.02, (0.001, 0.2))
+g.float("_StainRim", "Stain Rim Darkening", 0.25, (0, 1))
+
 g.category("Rim")
 g.color("_RimColor", "Rim Color", (1, 0.88, 0.62, 1))
 g.float("_RimPower", "Rim Power", 2.6, (0.5, 8))
@@ -85,10 +92,16 @@ albedo = g.custom("HD_Albedo", LIT, [
     ("PositionWS", "float3", pos_ws), ("NormalWS", "float3", nrm_ws)],
     [("Albedo", "float3"), ("Alpha", "float"), ("Paint", "float")], x=-1900, y=200)
 
+stain = g.custom("HD_Stain", LIT, [
+    ("Albedo", "float3", albedo["Albedo"]), ("PositionWS", "float3", pos_ws), ("NormalWS", "float3", nrm_ws),
+    ("StainColor", "float4", "_StainColor"), ("StainCoverage", "float", "_StainCoverage"),
+    ("StainScale", "float", "_StainScale"), ("StainEdge", "float", "_StainEdge"), ("StainRim", "float", "_StainRim")],
+    [("Out", "float3")], x=-1450, y=200)
+
 view_ws = g.view_dir(2, -1900, 900)
 spos = g.screen_pos(-1900, 1050)
 lit_inputs = [
-    ("Albedo", "float3", albedo["Albedo"]), ("Paint", "float", albedo["Paint"]),
+    ("Albedo", "float3", stain["Out"]), ("Paint", "float", albedo["Paint"]),
     ("PositionWS", "float3", pos_ws), ("NormalWS", "float3", nrm_ws), ("ViewWS", "float3", view_ws),
     ("ScreenPos", "float4", spos)]
 for name, ref, kind in [

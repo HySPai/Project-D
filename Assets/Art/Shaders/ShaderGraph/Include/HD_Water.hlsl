@@ -12,6 +12,7 @@
 #define HD_WATER_INCLUDED
 
 #include "HD_Common.hlsl"
+#include "HD_CloudShadow.hlsl"
 
 #define WATER_MAX_RIPPLES 16
 #define WATER_MAX_BODIES 8
@@ -205,7 +206,7 @@ void HD_Water_float(UnityTexture2D WaterSdfTex, float3 PositionWS,
     float lightLevel = 1.0;
 #else
     Light mainLight = GetMainLight(TransformWorldToShadowCoord(PositionWS));
-    float shadow = mainLight.shadowAttenuation;
+    float shadow = mainLight.shadowAttenuation * (1.0 - HD_CloudShadow(PositionWS, mainLight.direction));
     float lightLevel = saturate(dot(mainLight.color, float3(0.3, 0.59, 0.11)) / DayLightLevel);
 #endif
     float brightness = lerp(NightDim, 1.0, lightLevel);

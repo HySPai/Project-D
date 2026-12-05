@@ -321,7 +321,7 @@ class Graph:
         return self._noise("GradientNoiseNode", "Gradient Noise", uv_src, scale, x, y)
 
     def simple_noise(self, uv_src, scale, x=0, y=0):
-        return self._noise("SimpleNoiseNode", "Simple Noise", uv_src, scale, x, y)
+        return self._noise("NoiseNode", "Simple Noise", uv_src, scale, x, y)
 
     def tiling_offset(self, uv_src, tiling=[1, 1], offset=[0, 0], x=0, y=0):
         slots = [self._uv_slot(0),

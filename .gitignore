@@ -104,3 +104,5 @@ CLAUDE.local.md
 project.local.yaml
 .claude/agent-memory/
 /test-results/
+
+tools/shadergraph/__pycache__/

@@ -1,12 +1,15 @@
 /*
  Project-D hand-drawn lit: Custom Function bodies for SG_Lit_HandDrawn.
  Target: URP 17 Forward+ Unlit target with "Keep Lighting Variants" on, PC 1080p.
- Lighting = 3-tone painted ramp (cool violet shadow, warm highlight), soft rim, toon spec, Forward+ additional lights, main light cookie (cloud shadows).
+ Painterly pass (design/art/hand-drawn-visual-pass.md): soft 3-tone ramp (teal-green shadow, warm highlight), sun colour on
+ the lit side only, SSAO folded toward the shadow tone, soft rim, toon spec, Forward+ additional lights, world-space
+ watercolour stains (HD_Stain), ground cloud shadows (HD_CloudShadow.hlsl) folded into the main light shadow term.
 */
 #ifndef HD_LIT_INCLUDED
 #define HD_LIT_INCLUDED
 
 #include "HD_Common.hlsl"
+#include "HD_CloudShadow.hlsl"
 
 void HD_Wind_float(float3 PositionOS, float WindStrength, float WindSpeed, float WindScale, out float3 Out)
 {
@@ -37,6 +40,45 @@ void HD_Albedo_float(UnityTexture2D BaseMap, float2 UV, float4 BaseColor, float 
     albedo = HD_AdjustSaturation(albedo, Saturation);
     Albedo = albedo * (1.0 + Paint * 2.0 * PaintColorVariation);
     Alpha = tex.a * BaseColor.a;
+}
+
+#define HD_STAIN_WARP 0.35
+#define HD_STAIN_RIM_WIDTH_SCALE 3.0
+#define HD_STAIN_GAMMA 2.2
+
+/* Watercolour stain field on one projection plane: domain-warped fbm, 0..1. */
+float HD_StainField(float2 p)
+{
+    float2 warp = float2(HD_ValueNoise(p * 0.5 + 13.1), HD_ValueNoise(p * 0.5 + 71.7)) - 0.5;
+    return HD_Fbm(p + warp * HD_STAIN_WARP * 2.0);
+}
+
+/*
+ Watercolour grime and moss stains in world space (triplanar), for ground, stone and walls.
+ StainCoverage 0..1 picks how much of the surface is stained; StainEdge is the half band of the edge (small = defined edge);
+ StainRim darkens a thin band just inside the edge, like pigment pooling where a wash dried.
+ StainScale is metres per stain blob. StainColor multiplies the albedo inside the stain. Coverage 0 skips the stain.
+*/
+void HD_Stain_float(float3 Albedo, float3 PositionWS, float3 NormalWS, float4 StainColor, float StainCoverage,
+    float StainScale, float StainEdge, float StainRim, out float3 Out)
+{
+    Out = Albedo;
+    [branch] if (StainCoverage <= 0.0)
+        return;
+
+    float3 w = HD_TriplanarWeights(normalize(NormalWS));
+    float3 p = PositionWS / max(StainScale, 0.05);
+    float field = HD_StainField(p.zy) * w.x + HD_StainField(p.xz + 37.3) * w.y + HD_StainField(p.xy + 91.7) * w.z;
+
+    float threshold = lerp(0.72, 0.28, saturate(StainCoverage));
+    float band = max(StainEdge, fwidth(field));
+    float inside = smoothstep(threshold - band, threshold + band, field);
+    float rim = inside * (1.0 - smoothstep(threshold + band, threshold + band * HD_STAIN_RIM_WIDTH_SCALE + band, field));
+
+    /* The stain colour is authored as a perceptual (sRGB) multiplier; the property arrives linearised, so undo that. */
+    float3 stainMul = PositivePow(saturate(StainColor.rgb), 1.0 / HD_STAIN_GAMMA);
+    float3 stained = Albedo * stainMul * (1.0 - rim * StainRim);
+    Out = lerp(Albedo, stained, inside * StainColor.a);
 }
 
 half3 HD_ToneRamp(half3 albedo, half lit, half3 shadowTint, half3 midTint, half3 highTint,
@@ -81,13 +123,23 @@ void HD_Lighting_float(float3 Albedo, float Paint, float3 PositionWS, float3 Nor
 
     half ndl = dot(normalWS, lightDir);
     half wrapped = ndl * 0.5 + 0.5;
-    half shadowTerm = lerp(1.0, shadowAtten, ShadowReceive);
+    half cloud = HD_CloudShadow(PositionWS, lightDir);
+    half shadowTerm = lerp(1.0, shadowAtten * (1.0 - cloud), ShadowReceive);
     half lit = (wrapped + Paint * PaintStrength) * shadowTerm;
 
+    /* The sun colour tints only the lit side (ramp factor), so shadow sides keep the _ShadowColor hue instead of the sun's. */
     half3 lightTint = lerp(half3(1, 1, 1), saturate(lightColor), LightInfluence);
+    half sunSide = smoothstep(ShadowThreshold - Softness, ShadowThreshold + Softness, lit);
     half3 color = HD_ToneRamp(Albedo, lit, ShadowColor.rgb, MidColor.rgb, HighlightColor.rgb,
-        ShadowThreshold, HighlightThreshold, Softness, HighlightStrength) * lightTint;
+        ShadowThreshold, HighlightThreshold, Softness, HighlightStrength) * lerp(half3(1, 1, 1), lightTint, sunSide);
     color += Albedo * ambient * AmbientStrength;
+
+#if !defined(SHADERGRAPH_PREVIEW) && defined(_SCREEN_SPACE_OCCLUSION)
+    /* SSAO pulls creases toward the painted shadow tone rather than toward black. */
+    AmbientOcclusionFactor aoFactor = GetScreenSpaceAmbientOcclusion(ScreenPos.xy);
+    half occlusion = 1.0 - min(aoFactor.indirectAmbientOcclusion, aoFactor.directAmbientOcclusion);
+    color = lerp(color, min(color, Albedo * ShadowColor.rgb), occlusion);
+#endif
 
 #if !defined(SHADERGRAPH_PREVIEW) && defined(_ADDITIONAL_LIGHTS)
     half3 extra = 0;

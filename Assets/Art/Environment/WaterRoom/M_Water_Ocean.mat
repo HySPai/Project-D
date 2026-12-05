@@ -127,13 +127,13 @@ Material:
     - _WobbleScale: 1.1
     - _WobbleSpeed: 0.22
     m_Colors:
-    - _ContactColor: {r: 0.8627451, g: 0.92156863, b: 0.89411765, a: 1}
-    - _DeepColor: {r: 0.18431373, g: 0.34117648, b: 0.3882353, a: 1}
-    - _InnerColor: {r: 0.5176471, g: 0.70980394, b: 0.6627451, a: 1}
-    - _LineColor: {r: 0.827451, g: 0.9019608, b: 0.87058824, a: 1}
-    - _ShadowTint: {r: 0.16470589, g: 0.27058825, b: 0.3137255, a: 1}
-    - _ShallowColor: {r: 0.43529412, g: 0.6392157, b: 0.6039216, a: 1}
-    - _SwellColor: {r: 0.23921569, g: 0.41960785, b: 0.44705883, a: 1}
+    - _ContactColor: {r: 0.8235294, g: 0.8666667, b: 0.8156863, a: 1}
+    - _DeepColor: {r: 0.18039216, g: 0.28235295, b: 0.27450982, a: 1}
+    - _InnerColor: {r: 0.5411765, g: 0.64705884, b: 0.5921569, a: 1}
+    - _LineColor: {r: 0.7882353, g: 0.8392157, b: 0.78431374, a: 1}
+    - _ShadowTint: {r: 0.14901961, g: 0.22352941, b: 0.22745098, a: 1}
+    - _ShallowColor: {r: 0.43529412, g: 0.56078434, b: 0.5176471, a: 1}
+    - _SwellColor: {r: 0.24313726, g: 0.35686275, b: 0.34117648, a: 1}
     - _WaterSdfRect: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

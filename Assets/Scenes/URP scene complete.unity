@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.5047225, g: 0.47708377, b: 0.6647225, a: 1}
-  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
-  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientSkyColor: {r: 0.56078434, g: 0.6416914, b: 0.6406713, a: 1}
+  m_AmbientEquatorColor: {r: 0.43516865, g: 0.4780601, b: 0.3933722, a: 1}
+  m_AmbientGroundColor: {r: 0.23160392, g: 0.2759273, b: 0.24729913, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 3
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0, g: 0, b: 0, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
@@ -5627,22 +5627,22 @@ MonoBehaviour:
   afternoonBlendEndHour: 15
   fogColor:
     serializedVersion: 2
-    key0: {r: 0.05, g: 0.09, b: 0.24, a: 1}
-    key1: {r: 0.06, g: 0.1, b: 0.26, a: 1}
-    key2: {r: 0.9, g: 0.65, b: 0.5, a: 0}
-    key3: {r: 0.72, g: 0.8, b: 0.62, a: 0}
-    key4: {r: 0.78, g: 0.85, b: 0.72, a: 0}
-    key5: {r: 0.88, g: 0.58, b: 0.55, a: 0}
-    key6: {r: 0.45, g: 0.2, b: 0.45, a: 0}
-    key7: {r: 0.05, g: 0.1, b: 0.26, a: 0}
+    key0: {r: 0.18039216, g: 0.23137255, b: 0.22745098, a: 1}
+    key1: {r: 0.18039216, g: 0.23137255, b: 0.22745098, a: 1}
+    key2: {r: 0.47843137, g: 0.47058824, b: 0.41568628, a: 0}
+    key3: {r: 0.41568628, g: 0.47843137, b: 0.44705883, a: 0}
+    key4: {r: 0.41568628, g: 0.47843137, b: 0.44705883, a: 0}
+    key5: {r: 0.47843137, g: 0.44705883, b: 0.38431373, a: 0}
+    key6: {r: 0.18039216, g: 0.23137255, b: 0.22745098, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 13653
-    ctime2: 17749
-    ctime3: 24576
-    ctime4: 32768
-    ctime5: 45055
-    ctime6: 50517
-    ctime7: 54613
+    ctime1: 14418
+    ctime2: 18350
+    ctime3: 24903
+    ctime4: 41942
+    ctime5: 47185
+    ctime6: 52428
+    ctime7: 0
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -5653,9 +5653,12 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 8
+    m_NumColorKeys: 7
     m_NumAlphaKeys: 2
+  fogMode: 1
   fogDensity: 0.006
+  fogStart: 14
+  fogEnd: 44
 --- !u!1001 &86716412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52640,10 +52643,10 @@ MonoBehaviour:
   sunsetHour: 18
   sunLight: {fileID: 2097596694}
   moonLight: {fileID: 1326873717}
-  orbitAxisY: 198
+  orbitAxisY: 102
   orbitTilt: 40
-  maxSunIntensity: 1.1
-  maxMoonIntensity: 0.55
+  maxSunIntensity: 1
+  maxMoonIntensity: 0.45
   lightIntensityCurve:
     serializedVersion: 2
     m_Curve:
@@ -52688,17 +52691,17 @@ MonoBehaviour:
     m_RotationOrder: 4
   sunColor:
     serializedVersion: 2
-    key0: {r: 1, g: 0.5, b: 0.22, a: 1}
-    key1: {r: 1, g: 0.76, b: 0.5, a: 1}
-    key2: {r: 1, g: 0.88, b: 0.7, a: 0}
-    key3: {r: 1, g: 0.95, b: 0.86, a: 0}
+    key0: {r: 1, g: 0.72156864, b: 0.47058824, a: 1}
+    key1: {r: 1, g: 0.8509804, b: 0.68235296, a: 1}
+    key2: {r: 1, g: 0.9019608, b: 0.76862746, a: 0}
+    key3: {r: 1, g: 0.9019608, b: 0.76862746, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 9830
-    ctime2: 26214
+    ctime1: 16384
+    ctime2: 32768
     ctime3: 65535
     ctime4: 0
     ctime5: 0
@@ -52718,8 +52721,8 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   moonColor:
     serializedVersion: 2
-    key0: {r: 0.35, g: 0.62, b: 0.7, a: 1}
-    key1: {r: 0.55, g: 0.88, b: 0.9, a: 1}
+    key0: {r: 0.49803922, g: 0.5764706, b: 0.6509804, a: 1}
+    key1: {r: 0.62352943, g: 0.69803923, b: 0.76862746, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -52748,16 +52751,16 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   ambientColor:
     serializedVersion: 2
-    key0: {r: 0.14, g: 0.24, b: 0.46, a: 1}
-    key1: {r: 0.44, g: 0.38, b: 0.56, a: 1}
-    key2: {r: 0.5, g: 0.47, b: 0.66, a: 0}
-    key3: {r: 0.52, g: 0.5, b: 0.68, a: 0}
+    key0: {r: 0.22745098, g: 0.2901961, b: 0.33333334, a: 1}
+    key1: {r: 0.43137255, g: 0.5137255, b: 0.49803922, a: 1}
+    key2: {r: 0.56078434, g: 0.64705884, b: 0.6509804, a: 0}
+    key3: {r: 0.56078434, g: 0.64705884, b: 0.6509804, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 6554
+    ctime1: 9830
     ctime2: 26214
     ctime3: 65535
     ctime4: 0
@@ -52779,21 +52782,21 @@ MonoBehaviour:
   sunHourTint:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
-    key1: {r: 1, g: 0.8, b: 0.6, a: 1}
-    key2: {r: 1, g: 0.95, b: 0.8, a: 0}
-    key3: {r: 1, g: 1, b: 0.97, a: 0}
-    key4: {r: 1, g: 0.78, b: 0.55, a: 0}
-    key5: {r: 1, g: 0.55, b: 0.4, a: 0}
+    key1: {r: 1, g: 0.9411765, b: 0.8627451, a: 1}
+    key2: {r: 1, g: 1, b: 1, a: 0}
+    key3: {r: 1, g: 1, b: 1, a: 0}
+    key4: {r: 1, g: 0.9490196, b: 0.8784314, a: 0}
+    key5: {r: 1, g: 0.8784314, b: 0.7529412, a: 0}
     key6: {r: 1, g: 1, b: 1, a: 0}
-    key7: {r: 1, g: 1, b: 1, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 16384
-    ctime2: 24576
-    ctime3: 32768
-    ctime4: 43690
-    ctime5: 49151
-    ctime6: 51882
-    ctime7: 65535
+    ctime1: 17694
+    ctime2: 26214
+    ctime3: 39321
+    ctime4: 42598
+    ctime5: 47841
+    ctime6: 52428
+    ctime7: 0
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -52804,26 +52807,26 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 8
+    m_NumColorKeys: 7
     m_NumAlphaKeys: 2
   ambientHourTint:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
-    key1: {r: 1, g: 0.9, b: 0.85, a: 1}
-    key2: {r: 1, g: 1, b: 0.95, a: 0}
+    key1: {r: 1, g: 0.95686275, b: 0.91764706, a: 1}
+    key2: {r: 1, g: 1, b: 1, a: 0}
     key3: {r: 1, g: 1, b: 1, a: 0}
-    key4: {r: 1, g: 0.82, b: 0.95, a: 0}
-    key5: {r: 0.9, g: 0.7, b: 1, a: 0}
-    key6: {r: 1, g: 1, b: 1, a: 0}
-    key7: {r: 1, g: 1, b: 1, a: 0}
+    key4: {r: 1, g: 0.9411765, b: 0.89411765, a: 0}
+    key5: {r: 1, g: 1, b: 1, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 16384
-    ctime2: 24576
-    ctime3: 32768
-    ctime4: 43690
-    ctime5: 49151
-    ctime6: 54613
-    ctime7: 65535
+    ctime1: 17694
+    ctime2: 26214
+    ctime3: 39321
+    ctime4: 47185
+    ctime5: 52428
+    ctime6: 0
+    ctime7: 0
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -52834,8 +52837,11 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 8
+    m_NumColorKeys: 6
     m_NumAlphaKeys: 2
+  useGradientAmbient: 1
+  ambientEquatorTint: {r: 0.776, g: 0.745, b: 0.614, a: 1}
+  ambientGroundTint: {r: 0.413, g: 0.43, b: 0.386, a: 1}
 --- !u!4 &534710156
 Transform:
   m_ObjectHideFlags: 0
@@ -92040,11 +92046,11 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1326873716}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 0.35, g: 0.62, b: 0.7, a: 1}
-  m_Intensity: 0.048313737
+  m_Color: {r: 0.49803922, g: 0.5764706, b: 0.6509804, a: 1}
+  m_Intensity: 0.028988214
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -92106,7 +92112,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1326873716}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.26508462, y: -0.40460855, z: -0.83699924, w: -0.25584048}
+  m_LocalRotation: {x: 0.44463545, y: -0.08060941, z: -0.7570581, w: -0.47187346}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -96798,8 +96804,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd5047c8a1310b54dbd85e90bff9164b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CloudShadows
-  driftSpeed: 0.7
+  driftSpeed: 0.15
   cloudDirection: {x: 1, y: 0}
+  cloudTexture: {fileID: 8600000, guid: f4694240786540e4b98b03b94d981959, type: 2}
+  cloudNoiseMaterial: {fileID: 2100000, guid: 364b45e03e8e57b459a6e8b36d1df286, type: 2}
+  focus: {fileID: 6785888770477112287}
+  windowSize: 64
+  cloudPlaneHeight: 8
+  evolveSpeed: 0.05
+  primaryCellSize: 5
+  warpStrength: 1.2
+  breakupCyclesPerMetre: 1.2
+  secondaryCellSize: 2
+  secondaryDriftMultiplier: 1.6
+  coverage: 0.55
+  edgeBand: 0.06
+  shadowStrength: 0.45
+  breakupAmplitude: 0
+  secondaryWeight: 0.5
+  breathAmplitude: 0.1
+  secondaryThresholdOffset: 0.2
+  fullStrengthSunIntensity: 1
   cloudNoise: {fileID: 2800000, guid: cee53cd6511a3eb4f92abe1a9d1e69c0, type: 3}
   cloudScale: 60
   cloudWorldY: 20
@@ -96811,6 +96836,7 @@ MonoBehaviour:
   cloudLightDirection: {x: 0.2, y: -1, z: 0.2}
   sunLight: {fileID: 2097596694}
   sunLightData: {fileID: 2097596696}
+  useSunCookie: 0
   cloudCookie: {fileID: 2800000, guid: 7148a41a601559349be920ccb1f3de98, type: 3}
   cookieSize: {x: 26, y: 26}
 --- !u!4 &1413009158
@@ -135410,8 +135436,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.8965288, b: 0.73778003, a: 1}
-  m_Intensity: 1.0291399
+  m_Color: {r: 1, g: 0.8917582, b: 0.7483405, a: 1}
+  m_Intensity: 0.93558174
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -135442,7 +135468,7 @@ Light:
       e32: 0
       e33: 1
     m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 2800000, guid: 7148a41a601559349be920ccb1f3de98, type: 3}
+  m_Cookie: {fileID: 0}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
   m_RenderMode: 0
@@ -135473,7 +135499,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2097596693}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2558405, y: 0.83699924, z: -0.4046085, w: -0.2650846}
+  m_LocalRotation: {x: 0.47187343, y: 0.757058, z: -0.08060937, w: 0.44463548}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

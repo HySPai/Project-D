@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
+/// <summary>
+/// Blends the morning and afternoon grading volumes by the clock and drives the scene fog colour. Linear fog measured
+/// from the camera gives the painterly haze: the top of the isometric frame and deep pits fade toward the fog colour.
+/// </summary>
 public class TimeOfDayGrade : MonoBehaviour
 {
     [SerializeField] private DayNightCycle dayNight;
@@ -13,13 +17,20 @@ public class TimeOfDayGrade : MonoBehaviour
 
     [Header("Fog")]
     [SerializeField] private Gradient fogColor;
+    [SerializeField] private FogMode fogMode = FogMode.Linear;
     [SerializeField] private float fogDensity = 0.006f;
+    [Min(0f)]
+    [SerializeField] private float fogStart = 14f;
+    [Min(0f)]
+    [SerializeField] private float fogEnd = 40f;
 
     private void Start()
     {
         RenderSettings.fog = true;
-        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogMode = fogMode;
         RenderSettings.fogDensity = fogDensity;
+        RenderSettings.fogStartDistance = fogStart;
+        RenderSettings.fogEndDistance = Mathf.Max(fogEnd, fogStart + 0.01f);
     }
 
     private void LateUpdate()
